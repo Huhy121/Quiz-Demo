@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vibe Thanh Nhã – Khám Phá Phong Cách</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF7F2;
+    --beige: #EDE8DF;
+    --sage: #B5C4B1;
+    --sage-dark: #8FAD8A;
+    --rose: #D4A5A0;
+    --rose-light: #EDD5D2;
+    --brown: #9E8070;
+    --brown-light: #C9B5AB;
+    --text: #4A3F38;
+    --text-light: #7A6E69;
+    --white: #FFFEF9;
+    --gold: #C9A96E;
+  }
+
+  body {
+    background: var(--cream);
+    font-family: 'Quicksand', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; min-height: 100vh; flex-direction: column; align-items: center; justify-content: center; padding: 24px 20px; }
+  .screen.active { display: flex; }
+
+  /* ── FADE TRANSITIONS ── */
+  .fade-in { animation: fadeIn .5s ease forwards; }
+  .fade-out { animation: fadeOut .35s ease forwards; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-12px); } }
+
+  /* ── LOGO / BRAND ── */
+  .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--brown);
+    margin-bottom: 8px;
+  }
+
+  /* ══════════════════════════════════════
+     INTRO SCREEN
+  ══════════════════════════════════════ */
+  #screen-intro { background: var(--cream); text-align: center; gap: 0; }
+
+  .intro-deco {
+    width: 120px; height: 120px; margin: 0 auto 28px;
+  }
+
+  .intro-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 8vw, 48px);
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .intro-title em { color: var(--brown); font-style: italic; }
+
+  .intro-sub {
+    font-size: 14px;
+    color: var(--text-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .intro-desc {
+    max-width: 340px;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-light);
+    margin-bottom: 40px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--text);
+    color: var(--white);
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 40px;
+    border: none;
+    cursor: pointer;
+    transition: background .25s, transform .2s;
+    border-radius: 2px;
+  }
+  .btn-primary:hover { background: var(--brown); transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-block;
+    background: transparent;
+    color: var(--text);
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 12px 28px;
+    border: 1.5px solid var(--brown-light);
+    cursor: pointer;
+    transition: all .25s;
+    border-radius: 2px;
+  }
+  .btn-ghost:hover { border-color: var(--text); background: var(--beige); }
+
+  /* ══════════════════════════════════════
+     THIS OR THAT SCREEN
+  ══════════════════════════════════════ */
+  #screen-tot { text-align: center; gap: 20px; }
+
+  .tot-header { margin-bottom: 8px; }
+  .tot-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 6px;
+  }
+  .tot-subtitle { font-size: 13px; color: var(--text-light); letter-spacing: 1px; }
+
+  .tot-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px 24px;
+    width: 100%; max-width: 400px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.06);
+  }
+
+  .tot-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 24px;
+    line-height: 1.4;
+  }
+
+  .tot-choices {
+    display: flex;
+    gap: 12px;
+  }
+
+  .tot-btn {
+    flex: 1;
+    padding: 18px 12px;
+    border: 1.5px solid var(--beige);
+    background: var(--cream);
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text);
+    transition: all .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .tot-btn:hover { border-color: var(--rose); background: var(--rose-light); transform: scale(1.03); }
+  .tot-btn.chosen { border-color: var(--sage-dark); background: var(--sage); color: var(--white); }
+
+  .tot-progress-dots {
+    display: flex; gap: 8px; justify-content: center;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--beige); transition: background .3s;
+  }
+  .dot.active { background: var(--brown); }
+  .dot.done { background: var(--sage-dark); }
+
+  /* ══════════════════════════════════════
+     QUIZ SCREEN
+  ══════════════════════════════════════ */
+  #screen-quiz { gap: 0; padding: 20px; justify-content: flex-start; padding-top: 40px; }
+
+  .quiz-top {
+    width: 100%; max-width: 480px;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .quiz-count {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--text-light);
+    letter-spacing: 1px;
+  }
+
+  .progress-bar-wrap {
+    flex: 1; margin: 0 16px;
+    height: 3px; background: var(--beige); border-radius: 99px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; background: linear-gradient(90deg, var(--sage-dark), var(--rose));
+    border-radius: 99px; transition: width .5s ease;
+  }
+
+  .quiz-card {
+    width: 100%; max-width: 480px;
+    background: var(--white);
+    border-radius: 20px;
+    padding: 32px 28px;
+    box-shadow: 0 8px 40px rgba(0,0,0,.07);
+  }
+
+  .quiz-illustration {
+    width: 90px; height: 90px;
+    margin: 0 auto 20px;
+    display: block;
+  }
+
+  .quiz-question {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(17px, 4vw, 20px);
+    line-height: 1.5;
+    text-align: center;
+    margin-bottom: 24px;
+    color: var(--text);
+  }
+
+  .choices { display: flex; flex-direction: column; gap: 10px; }
+
+  .choice-btn {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 14px 18px;
+    border: 1.5px solid var(--beige);
+    background: var(--cream);
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    text-align: left;
+    line-height: 1.55;
+    transition: all .2s;
+  }
+  .choice-btn:hover { border-color: var(--rose); background: var(--rose-light); }
+  .choice-btn.selected { border-color: var(--sage-dark); background: var(--sage); color: var(--white); }
+
+  .choice-label {
+    flex-shrink: 0;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--beige);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 12px;
+    color: var(--brown);
+    margin-top: 1px;
+    transition: all .2s;
+  }
+  .choice-btn.selected .choice-label { background: rgba(255,255,255,.3); color: var(--white); }
+  .choice-btn:hover .choice-label { background: var(--rose); color: var(--white); }
+
+  /* ══════════════════════════════════════
+     LOADING SCREEN
+  ══════════════════════════════════════ */
+  #screen-loading { text-align: center; gap: 24px; }
+
+  .loading-anim {
+    display: flex; gap: 10px; justify-content: center;
+  }
+  .loading-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--rose);
+    animation: bounce 1.2s ease infinite;
+  }
+  .loading-dot:nth-child(2) { background: var(--sage-dark); animation-delay: .2s; }
+  .loading-dot:nth-child(3) { background: var(--gold); animation-delay: .4s; }
+  @keyframes bounce {
+    0%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-16px); }
+  }
+
+  .loading-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--text);
+  }
+
+  /* ══════════════════════════════════════
+     RESULT SCREEN
+  ══════════════════════════════════════ */
+  #screen-result { gap: 24px; }
+
+  .result-story-card {
+    width: 100%; max-width: 360px;
+    aspect-ratio: 9/16;
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 40px 32px;
+    text-align: center;
+    gap: 0;
+  }
+
+  .result-bg {
+    position: absolute; inset: 0;
+    z-index: 0;
+  }
+  .result-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; }
+
+  .result-icon { width: 80px; height: 80px; }
+
+  .result-tag {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 5px 16px; border-radius: 99px;
+  }
+
+  .result-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  .result-subtitle {
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    opacity: .7;
+  }
+
+  .result-divider {
+    width: 40px; height: 1px; background: currentColor; opacity: .3;
+  }
+
+  .result-desc {
+    font-size: 14px;
+    line-height: 1.75;
+    opacity: .85;
+    max-width: 260px;
+  }
+
+  .result-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.6;
+    opacity: .75;
+    max-width: 260px;
+  }
+
+  .result-brand-footer {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase; opacity: .4;
+    margin-top: 8px;
+  }
+
+  /* Tie result */
+  .result-tie-note {
+    font-size: 12px; color: var(--text-light);
+    max-width: 340px; text-align: center; line-height: 1.7;
+  }
+
+  .result-actions {
+    display: flex; flex-direction: column; gap: 12px; align-items: center;
+    width: 100%; max-width: 360px;
+  }
+
+  /* Theme palettes */
+  .theme-classic { --tc: #F7F5F0; --tc2: #6B5B52; --tc3: #9E8070; }
+  .theme-nature  { --tc: #EFF5EE; --tc2: #4A6741; --tc3: #7BA374; }
+  .theme-art     { --tc: #F5F0F8; --tc2: #6B4E7A; --tc3: #A67DB8; }
+  .theme-zen     { --tc: #EEF2F5; --tc2: #3D5466; --tc3: #6B8FA8; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 420px) {
+    .quiz-card { padding: 24px 18px; }
+    .result-story-card { border-radius: 16px; }
+  }
+
+  /* Decorative petals / divider */
+  .petal-divider {
+    display: flex; align-items: center; gap: 12px;
+    color: var(--brown-light); font-size: 18px;
+    margin: 4px 0;
+  }
+  .petal-divider::before, .petal-divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--beige);
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ INTRO SCREEN ══ -->
+<section id="screen-intro" class="screen active">
+  <p class="brand">Vibe Thanh Nhã</p>
+
+  <svg class="intro-deco" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="60" cy="60" r="55" stroke="#D4A5A0" stroke-width="1" stroke-dasharray="4 3"/>
+    <circle cx="60" cy="60" r="38" stroke="#B5C4B1" stroke-width="1"/>
+    <!-- Flower petals -->
+    <ellipse cx="60" cy="32" rx="7" ry="14" fill="#EDD5D2" opacity=".7"/>
+    <ellipse cx="60" cy="88" rx="7" ry="14" fill="#EDD5D2" opacity=".7"/>
+    <ellipse cx="32" cy="60" rx="14" ry="7" fill="#B5C4B1" opacity=".6"/>
+    <ellipse cx="88" cy="60" rx="14" ry="7" fill="#B5C4B1" opacity=".6"/>
+    <ellipse cx="40" cy="40" rx="7" ry="14" fill="#EDD5D2" opacity=".5" transform="rotate(-45 40 40)"/>
+    <ellipse cx="80" cy="40" rx="7" ry="14" fill="#B5C4B1" opacity=".5" transform="rotate(45 80 40)"/>
+    <ellipse cx="40" cy="80" rx="7" ry="14" fill="#EDD5D2" opacity=".5" transform="rotate(45 40 80)"/>
+    <ellipse cx="80" cy="80" rx="7" ry="14" fill="#B5C4B1" opacity=".5" transform="rotate(-45 80 80)"/>
+    <circle cx="60" cy="60" r="12" fill="#FAF7F2" stroke="#C9A96E" stroke-width="1.5"/>
+    <circle cx="60" cy="60" r="5" fill="#C9A96E" opacity=".6"/>
+  </svg>
+
+  <h1 class="intro-title">Bạn là kiểu<br><em>thanh nhã</em> nào?</h1>
+  <p class="intro-sub">Khám phá phong cách của bạn</p>
+  <p class="intro-desc">5 câu hỏi nhỏ để tìm ra vẻ đẹp thanh lịch riêng của bạn — từ tự nhiên mộc mạc đến cổ điển tinh tế.</p>
+
+  <div style="display:flex; flex-direction:column; gap:12px; align-items:center;">
+    <button class="btn-primary" onclick="startTOT()">Bắt đầu hành trình ✦</button>
+    <button class="btn-ghost" onclick="startQuiz()">Bỏ qua phần khởi động</button>
+  </div>
+</section>
+
+<!-- ══ THIS OR THAT SCREEN ══ -->
+<section id="screen-tot" class="screen">
+  <div class="tot-header">
+    <p class="brand">Khởi Động Nhanh</p>
+    <h2 class="tot-title">This or That?</h2>
+    <p class="tot-subtitle">Không cần suy nghĩ — chọn theo bản năng</p>
+  </div>
+
+  <div class="tot-card" id="tot-card">
+    <p class="tot-question" id="tot-q">Trà nóng hay Cà phê đá?</p>
+    <div class="tot-choices">
+      <button class="tot-btn" id="tot-a" onclick="answerTOT(0)">–</button>
+      <button class="tot-btn" id="tot-b" onclick="answerTOT(1)">–</button>
+    </div>
+  </div>
+
+  <div class="tot-progress-dots" id="tot-dots"></div>
+
+  <p style="font-size:13px; color:var(--text-light); margin-top:8px;">Chỉ để làm quen thôi nhé ☺</p>
+</section>
+
+<!-- ══ QUIZ SCREEN ══ -->
+<section id="screen-quiz" class="screen">
+  <div class="quiz-top">
+    <span class="quiz-count" id="q-count">01 / 05</span>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="q-bar" style="width:0%"></div>
+    </div>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 15l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z" fill="#B5C4B1"/>
+    </svg>
+  </div>
+
+  <div class="quiz-card fade-in" id="quiz-card">
+    <svg class="quiz-illustration" id="q-icon" viewBox="0 0 90 90"></svg>
+    <p class="quiz-question" id="q-text"></p>
+    <div class="choices" id="q-choices"></div>
+  </div>
+</section>
+
+<!-- ══ LOADING SCREEN ══ -->
+<section id="screen-loading" class="screen">
+  <div class="loading-anim">
+    <div class="loading-dot"></div>
+    <div class="loading-dot"></div>
+    <div class="loading-dot"></div>
+  </div>
+  <p class="loading-text" id="loading-msg">Đang khám phá vibe của bạn…</p>
+  <p style="font-size:13px; color:var(--text-light);">Một khoảnh khắc nhỏ thôi ✦</p>
+</section>
+
+<!-- ══ RESULT SCREEN ══ -->
+<section id="screen-result" class="screen">
+  <p class="brand" style="margin-bottom:0">Kết Quả Của Bạn</p>
+
+  <div class="result-story-card" id="result-card">
+    <div class="result-bg" id="result-bg"></div>
+    <div class="result-content">
+      <svg class="result-icon" id="result-icon" viewBox="0 0 80 80"></svg>
+      <span class="result-tag" id="result-tag"></span>
+      <h2 class="result-name" id="result-name"></h2>
+      <p class="result-subtitle" id="result-subtitle"></p>
+      <div class="result-divider"></div>
+      <p class="result-desc" id="result-desc"></p>
+      <p class="result-quote" id="result-quote"></p>
+      <p class="result-brand-footer">✦ VIBE THANH NHÃ ✦</p>
+    </div>
+  </div>
+
+  <p class="result-tie-note" id="result-tie" style="display:none"></p>
+
+  <div class="result-actions">
+    <button class="btn-primary" onclick="saveImage()">Lưu ảnh kết quả ↓</button>
+    <button class="btn-ghost" onclick="restart()">Làm lại quiz</button>
+  </div>
+</section>
+
+<script>
+// ══════════════════════════════════════
+// DATA
+// ══════════════════════════════════════
+
+const TOT_QUESTIONS = [
+  { q: "Trà nóng hay Cà phê đá?", a: "🍵 Trà nóng", b: "☕ Cà phê đá" },
+  { q: "Lụa mềm hay Linen thô?", a: "🌸 Lụa mềm", b: "🌿 Linen thô" },
+  { q: "Chiều tà hay Sáng sớm?", a: "🌅 Sáng sớm", b: "🌇 Chiều tà" },
+];
+
+const QUESTIONS = [
+  {
+    text: "Khởi đầu một buổi sáng cuối tuần lý tưởng của bạn sẽ là...?",
+    icon: "morning",
+    choices: [
+      { label: "A", text: "Thức dậy sớm, pha một bình trà hoa, đọc vài trang sách trong không gian yên tĩnh.", group: "nature" },
+      { label: "B", text: "Bật một bản nhạc Jazz nhẹ, thong thả làm bữa sáng lành mạnh và chăm sóc cây cối.", group: "classic" },
+      { label: "C", text: "Diện một bộ đồ lụa mềm mại, bước ra quán cà phê quen thuộc và ngắm phố xá.", group: "art" },
+      { label: "D", text: "Ngủ nướng một chút, sau đó bắt đầu ngày mới bằng việc dọn dẹp, sắp xếp lại bàn làm việc thật gọn gàng.", group: "zen" },
+    ]
+  },
+  {
+    text: "Khi chọn trang phục hoặc phụ kiện, yếu tố nào khiến bạn rung động nhất?",
+    icon: "fashion",
+    choices: [
+      { label: "A", text: "Chất liệu tự nhiên (linen, lụa, cotton) và những gam màu mộc mạc của đất, lá.", group: "nature" },
+      { label: "B", text: "Đường cắt may tinh tế, phom dáng cổ điển và những tông màu trung tính (trắng, be, đen).", group: "classic" },
+      { label: "C", text: "Một chút điểm nhấn nhẹ nhàng như một chiếc vòng cổ mảnh, một chiếc khăn lụa thắt hờ.", group: "art" },
+      { label: "D", text: "Sự tối giản tuyệt đối, không họa tiết cầu kỳ nhưng tôn lên vóc dáng tự nhiên.", group: "zen" },
+    ]
+  },
+  {
+    text: "Âm thanh nào sau đây mang lại cho bạn cảm giác bình yên nhất?",
+    icon: "sound",
+    choices: [
+      { label: "A", text: "Tiếng mưa rơi rả rích ngoài hiên cửa sổ.", group: "nature" },
+      { label: "B", text: "Tiếng lật sách xen lẫn tiếng lách cách của tách gốm chạm vào đĩa.", group: "classic" },
+      { label: "C", text: "Tiếng nhạc không lời (Piano hoặc Violin) du dương ở một góc phòng.", group: "art" },
+      { label: "D", text: "Tiếng gió rì rào qua kẽ lá vào một buổi chiều hoàng hôn.", group: "zen" },
+    ]
+  },
+  {
+    text: "Cách bạn \"chữa lành\" hoặc yêu thương bản thân sau một tuần bận rộn?",
+    icon: "heal",
+    choices: [
+      { label: "A", text: "Ngâm mình trong bồn nước ấm với vài giọt tinh dầu mùi gỗ hoặc thảo mộc.", group: "nature" },
+      { label: "B", text: "Tắt điện thoại, tự tay cắm một bình hoa tươi đặt ở phòng khách.", group: "classic" },
+      { label: "C", text: "Đi dạo một mình ở bảo tàng, triển lãm tranh hoặc một không gian nghệ thuật.", group: "art" },
+      { label: "D", text: "Viết nhật ký, gọi tên những cảm xúc trong tuần và mỉm cười khép lại.", group: "zen" },
+    ]
+  },
+  {
+    text: "Nếu được ví bản thân với một mùi hương, bạn nghĩ mình là...?",
+    icon: "scent",
+    choices: [
+      { label: "A", text: "Hương trà xanh thanh mát, thoang thoảng chút sương sớm.", group: "nature" },
+      { label: "B", text: "Hương hoa nhài hoặc hoa sen dịu nhẹ, thanh khiết và sâu lắng.", group: "classic" },
+      { label: "C", text: "Hương gỗ đàn hương ấm áp, tĩnh lặng và có chiều sâu.", group: "art" },
+      { label: "D", text: "Hương cam chanh (citrus) pha chút vani ngọt nhẹ, thanh lịch nhưng vẫn tươi mới.", group: "zen" },
+    ]
+  }
+];
+
+const RESULTS = {
+  classic: {
+    tag: "The Classic Elegance",
+    name: "Thanh Nhã\nCổ Điển",
+    subtitle: "Vẻ đẹp vượt thời gian",
+    desc: "Bạn yêu thích sự tối giản, gọn gàng và những giá trị vượt thời gian. Sự thanh nhã của bạn đến từ thần thái tự tin, lời nói chừng mực và gu thẩm mỹ tinh tế, không chạy theo xu hướng.",
+    quote: "\"Elegance is not about being noticed, it's about being remembered.\"",
+    theme: "classic",
+    bg: ["#F7F5F0", "#EDE8DF", "#D4C8BB"],
+    tagColor: "#6B5B52", tagBg: "#EDE8DF",
+    textColor: "#4A3F38",
+  },
+  nature: {
+    tag: "The Eco-Chic",
+    name: "Thanh Nhã\nTự Nhiên",
+    subtitle: "Vẻ đẹp mộc mạc & chân thực",
+    desc: "Bạn tìm thấy sự thanh lịch trong sự mộc mạc, kết nối với thiên nhiên. Thích chất liệu thô mộc, yêu cây cối, lối sống chậm và trân trọng những điều giản dị xung quanh.",
+    quote: "\"Trong mỗi chiếc lá, có một bài thơ về sự bình yên đang chờ bạn đọc.\"",
+    theme: "nature",
+    bg: ["#EFF5EE", "#D8EAD6", "#B5C4B1"],
+    tagColor: "#4A6741", tagBg: "#D8EAD6",
+    textColor: "#2D4429",
+  },
+  art: {
+    tag: "The Poetic Soul",
+    name: "Thanh Nhã\nNghệ Thuật",
+    subtitle: "Tâm hồn như một bài thơ",
+    desc: "Bạn nhạy cảm với cái đẹp, thích âm nhạc, văn học, hội họa. Sự thanh nhã của bạn toát ra từ thế giới nội tâm phong phú và cách bạn thưởng thức cuộc sống một cách lãng mạn.",
+    quote: "\"Cái đẹp không cần giải thích — nó chỉ cần được cảm nhận.\"",
+    theme: "art",
+    bg: ["#F5F0F8", "#E8D9F0", "#D4B8E0"],
+    tagColor: "#6B4E7A", tagBg: "#E8D9F0",
+    textColor: "#3D2B4A",
+  },
+  zen: {
+    tag: "The Zen Minimalist",
+    name: "Thanh Nhã\nTĩnh Lặng",
+    subtitle: "Bình yên từ bên trong",
+    desc: "Bạn sở hữu nguồn năng lượng bình ổn, an yên. Sự thanh nhã của bạn nằm ở một cái đầu lạnh và một trái tim ấm, biết buông bỏ những điều rườm rà để tập trung vào những giá trị cốt lõi nhất.",
+    quote: "\"Bình yên không phải là không có sóng — mà là biết cách đứng vững trong bão.\"",
+    theme: "zen",
+    bg: ["#EEF2F5", "#D5E2EC", "#A8C4D8"],
+    tagColor: "#3D5466", tagBg: "#D5E2EC",
+    textColor: "#243340",
+  },
+};
+
+// SVG icons for questions
+const ICONS = {
+  morning: `<svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="45" cy="45" r="18" stroke="#C9A96E" stroke-width="1.5" fill="#FFF8EE"/>
+    <line x1="45" y1="8" x2="45" y2="16" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="45" y1="74" x2="45" y2="82" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="8" y1="45" x2="16" y2="45" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="74" y1="45" x2="82" y2="45" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="20" y1="20" x2="26" y2="26" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="64" y1="64" x2="70" y2="70" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="70" y1="20" x2="64" y2="26" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="26" y1="64" x2="20" y2="70" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Tea cup -->
+    <rect x="32" y="55" width="26" height="18" rx="4" stroke="#D4A5A0" stroke-width="1.5" fill="#FFF0EE"/>
+    <path d="M58 61 Q66 61 66 67 Q66 73 58 73" stroke="#D4A5A0" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <line x1="38" y1="51" x2="36" y2="55" stroke="#B5C4B1" stroke-width="1" stroke-linecap="round"/>
+    <line x1="45" y1="49" x2="45" y2="55" stroke="#B5C4B1" stroke-width="1" stroke-linecap="round"/>
+    <line x1="52" y1="51" x2="54" y2="55" stroke="#B5C4B1" stroke-width="1" stroke-linecap="round"/>
+  </svg>`,
+
+  fashion: `<svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Dress outline -->
+    <path d="M35 15 L45 22 L55 15 L62 30 L55 32 L58 75 L32 75 L35 32 L28 30 Z" stroke="#D4A5A0" stroke-width="1.5" fill="#FFF0EE" stroke-linejoin="round"/>
+    <!-- Necklace -->
+    <path d="M38 22 Q45 30 52 22" stroke="#C9A96E" stroke-width="1" fill="none" stroke-linecap="round"/>
+    <circle cx="45" cy="29" r="2.5" fill="#C9A96E" opacity=".7"/>
+    <!-- Leaf detail -->
+    <ellipse cx="25" cy="50" rx="5" ry="9" fill="#B5C4B1" opacity=".5" transform="rotate(-20 25 50)"/>
+    <ellipse cx="65" cy="50" rx="5" ry="9" fill="#B5C4B1" opacity=".5" transform="rotate(20 65 50)"/>
+  </svg>`,
+
+  sound: `<svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Music note -->
+    <path d="M40 55 L40 28 L62 22 L62 49" stroke="#9E8070" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="37" cy="57" r="6" stroke="#9E8070" stroke-width="1.5" fill="#EDE8DF"/>
+    <circle cx="59" cy="51" r="6" stroke="#9E8070" stroke-width="1.5" fill="#EDE8DF"/>
+    <!-- Sound waves -->
+    <path d="M20 38 Q15 45 20 52" stroke="#B5C4B1" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <path d="M14 32 Q6 45 14 58" stroke="#B5C4B1" stroke-width="1" fill="none" stroke-linecap="round" opacity=".5"/>
+    <!-- Rain drops -->
+    <ellipse cx="73" cy="35" rx="2" ry="4" fill="#A8C4D8" opacity=".6"/>
+    <ellipse cx="78" cy="44" rx="2" ry="4" fill="#A8C4D8" opacity=".4"/>
+    <ellipse cx="70" cy="48" rx="2" ry="4" fill="#A8C4D8" opacity=".5"/>
+  </svg>`,
+
+  heal: `<svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Bath tub -->
+    <path d="M18 55 Q18 72 45 72 Q72 72 72 55" stroke="#9E8070" stroke-width="1.5" fill="#EFF5EE" stroke-linecap="round"/>
+    <line x1="18" y1="55" x2="72" y2="55" stroke="#9E8070" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="20" y1="55" x2="20" y2="45" stroke="#9E8070" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Water waves -->
+    <path d="M25 55 Q30 50 35 55 Q40 60 45 55 Q50 50 55 55 Q60 60 65 55" stroke="#A8C4D8" stroke-width="1" fill="none" stroke-linecap="round" opacity=".6"/>
+    <!-- Flowers -->
+    <circle cx="40" cy="50" r="3" fill="#D4A5A0" opacity=".7"/>
+    <circle cx="50" cy="48" r="3" fill="#B5C4B1" opacity=".7"/>
+    <circle cx="58" cy="51" r="2.5" fill="#EDD5D2" opacity=".8"/>
+    <!-- Steam -->
+    <path d="M38 38 Q35 32 38 26" stroke="#EDD5D2" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".6"/>
+    <path d="M45 36 Q42 28 45 22" stroke="#EDD5D2" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".5"/>
+    <path d="M52 38 Q55 32 52 26" stroke="#EDD5D2" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".6"/>
+  </svg>`,
+
+  scent: `<svg viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Perfume bottle -->
+    <rect x="32" y="42" width="26" height="32" rx="6" stroke="#9E8070" stroke-width="1.5" fill="#F5F0F8"/>
+    <rect x="38" y="34" width="14" height="10" rx="3" stroke="#9E8070" stroke-width="1.5" fill="#EDE8DF"/>
+    <rect x="41" y="28" width="8" height="8" rx="2" stroke="#9E8070" stroke-width="1.5" fill="#EDE8DF"/>
+    <line x1="45" y1="20" x2="45" y2="28" stroke="#9E8070" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Scent waves -->
+    <path d="M58 30 Q65 25 62 18" stroke="#D4B8E0" stroke-width="1" fill="none" stroke-linecap="round" opacity=".7"/>
+    <path d="M62 35 Q72 28 68 20" stroke="#B5C4B1" stroke-width="1" fill="none" stroke-linecap="round" opacity=".5"/>
+    <path d="M28 28 Q20 22 24 15" stroke="#D4A5A0" stroke-width="1" fill="none" stroke-linecap="round" opacity=".6"/>
+    <!-- Label decoration -->
+    <ellipse cx="45" cy="60" rx="8" ry="5" stroke="#C9A96E" stroke-width="1" fill="none" opacity=".5"/>
+    <line x1="37" y1="68" x2="53" y2="68" stroke="#C9A96E" stroke-width="1" opacity=".4"/>
+  </svg>`,
+};
+
+const RESULT_ICONS = {
+  classic: `<svg viewBox="0 0 80 80" fill="none">
+    <circle cx="40" cy="40" r="36" stroke="#9E8070" stroke-width="1" opacity=".3"/>
+    <path d="M20 52 L20 30 L40 20 L60 30 L60 52 L40 58 Z" stroke="#6B5B52" stroke-width="1.5" fill="#EDE8DF" stroke-linejoin="round"/>
+    <line x1="40" y1="20" x2="40" y2="58" stroke="#6B5B52" stroke-width="1" opacity=".4"/>
+    <line x1="20" y1="41" x2="60" y2="41" stroke="#6B5B52" stroke-width="1" opacity=".4"/>
+    <circle cx="40" cy="39" r="5" fill="#9E8070" opacity=".6"/>
+  </svg>`,
+  nature: `<svg viewBox="0 0 80 80" fill="none">
+    <circle cx="40" cy="40" r="36" stroke="#7BA374" stroke-width="1" opacity=".3"/>
+    <ellipse cx="40" cy="38" rx="18" ry="24" fill="#EFF5EE" stroke="#4A6741" stroke-width="1.5"/>
+    <line x1="40" y1="62" x2="40" y2="72" stroke="#4A6741" stroke-width="2" stroke-linecap="round"/>
+    <path d="M32 20 Q40 14 48 20" stroke="#7BA374" stroke-width="1" fill="none" stroke-linecap="round"/>
+    <circle cx="40" cy="36" r="6" fill="#B5C4B1" opacity=".7"/>
+  </svg>`,
+  art: `<svg viewBox="0 0 80 80" fill="none">
+    <circle cx="40" cy="40" r="36" stroke="#A67DB8" stroke-width="1" opacity=".3"/>
+    <path d="M20 55 Q28 20 40 25 Q52 30 60 55" stroke="#6B4E7A" stroke-width="1.5" fill="#F5F0F8" stroke-linecap="round"/>
+    <line x1="30" y1="55" x2="50" y2="55" stroke="#6B4E7A" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="40" cy="38" r="7" fill="#D4B8E0" opacity=".7"/>
+    <line x1="40" y1="31" x2="40" y2="20" stroke="#A67DB8" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="40" cy="18" r="3" fill="#C9A96E" opacity=".6"/>
+  </svg>`,
+  zen: `<svg viewBox="0 0 80 80" fill="none">
+    <circle cx="40" cy="40" r="36" stroke="#6B8FA8" stroke-width="1" opacity=".3"/>
+    <circle cx="40" cy="40" r="22" stroke="#3D5466" stroke-width="1.5" fill="#EEF2F5"/>
+    <circle cx="40" cy="40" r="12" stroke="#3D5466" stroke-width="1" fill="#D5E2EC" opacity=".7"/>
+    <circle cx="40" cy="40" r="4" fill="#3D5466" opacity=".5"/>
+    <line x1="40" y1="14" x2="40" y2="18" stroke="#6B8FA8" stroke-width="2" stroke-linecap="round"/>
+    <line x1="40" y1="62" x2="40" y2="66" stroke="#6B8FA8" stroke-width="2" stroke-linecap="round"/>
+    <line x1="14" y1="40" x2="18" y2="40" stroke="#6B8FA8" stroke-width="2" stroke-linecap="round"/>
+    <line x1="62" y1="40" x2="66" y2="40" stroke="#6B8FA8" stroke-width="2" stroke-linecap="round"/>
+  </svg>`,
+};
+
+// ══════════════════════════════════════
+// STATE
+// ══════════════════════════════════════
+let totIdx = 0;
+let qIdx = 0;
+let scores = { classic: 0, nature: 0, art: 0, zen: 0 };
+
+// ══════════════════════════════════════
+// SCREEN UTILS
+// ══════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  el.classList.add('active');
+  el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+
+// ══════════════════════════════════════
+// THIS OR THAT
+// ══════════════════════════════════════
+function startTOT() {
+  totIdx = 0;
+  showScreen('screen-tot');
+  renderTOT();
+}
+
+function renderTOT() {
+  const q = TOT_QUESTIONS[totIdx];
+  document.getElementById('tot-q').textContent = q.q;
+  document.getElementById('tot-a').textContent = q.a;
+  document.getElementById('tot-b').textContent = q.b;
+  document.getElementById('tot-a').classList.remove('chosen');
+  document.getElementById('tot-b').classList.remove('chosen');
+
+  // dots
+  const dots = document.getElementById('tot-dots');
+  dots.innerHTML = '';
+  TOT_QUESTIONS.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i < totIdx ? ' done' : i === totIdx ? ' active' : '');
+    dots.appendChild(d);
+  });
+}
+
+function answerTOT(choice) {
+  const btn = choice === 0 ? 'tot-a' : 'tot-b';
+  document.getElementById(btn).classList.add('chosen');
+  setTimeout(() => {
+    totIdx++;
+    if (totIdx < TOT_QUESTIONS.length) renderTOT();
+    else startQuiz();
+  }, 500);
+}
+
+// ══════════════════════════════════════
+// QUIZ
+// ══════════════════════════════════════
+function startQuiz() {
+  qIdx = 0;
+  scores = { classic: 0, nature: 0, art: 0, zen: 0 };
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[qIdx];
+  document.getElementById('q-count').textContent =
+    String(qIdx + 1).padStart(2, '0') + ' / ' + String(QUESTIONS.length).padStart(2, '0');
+  document.getElementById('q-bar').style.width = ((qIdx / QUESTIONS.length) * 100) + '%';
+  document.getElementById('q-icon').innerHTML = ICONS[q.icon];
+
+  const card = document.getElementById('quiz-card');
+  card.classList.remove('fade-in');
+  void card.offsetWidth;
+  card.classList.add('fade-in');
+
+  document.getElementById('q-text').textContent = q.text;
+
+  const choicesEl = document.getElementById('q-choices');
+  choicesEl.innerHTML = '';
+  q.choices.forEach((c, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerHTML = `<span class="choice-label">${c.label}</span><span>${c.text}</span>`;
+    btn.onclick = () => selectChoice(i, c.group);
+    choicesEl.appendChild(btn);
+  });
+}
+
+function selectChoice(idx, group) {
+  document.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('.choice-btn')[idx].classList.add('selected');
+  scores[group]++;
+
+  setTimeout(() => {
+    qIdx++;
+    if (qIdx < QUESTIONS.length) {
+      renderQuestion();
+    } else {
+      showLoading();
+    }
+  }, 600);
+}
+
+// ══════════════════════════════════════
+// LOADING
+// ══════════════════════════════════════
+const LOADING_MSGS = [
+  "Đang pha một tách trà cho câu trả lời của bạn…",
+  "Lắng nghe những giai điệu từ tâm hồn bạn…",
+  "Tìm kiếm cánh hoa phù hợp nhất…",
+  "Khám phá vibe đặc biệt của bạn…",
+];
+
+function showLoading() {
+  showScreen('screen-loading');
+  let msgIdx = 0;
+  const msgEl = document.getElementById('loading-msg');
+  const interval = setInterval(() => {
+    msgIdx = (msgIdx + 1) % LOADING_MSGS.length;
+    msgEl.style.opacity = '0';
+    setTimeout(() => {
+      msgEl.textContent = LOADING_MSGS[msgIdx];
+      msgEl.style.opacity = '1';
+    }, 200);
+  }, 1200);
+  msgEl.style.transition = 'opacity .2s';
+
+  setTimeout(() => {
+    clearInterval(interval);
+    showResult();
+  }, 2800);
+}
+
+// ══════════════════════════════════════
+// RESULT
+// ══════════════════════════════════════
+function showResult() {
+  const max = Math.max(...Object.values(scores));
+  const winners = Object.entries(scores).filter(([, v]) => v === max).map(([k]) => k);
+  const primary = winners[0];
+  const r = RESULTS[primary];
+
+  // Background gradient
+  document.getElementById('result-bg').style.background =
+    `linear-gradient(160deg, ${r.bg[0]} 0%, ${r.bg[1]} 55%, ${r.bg[2]} 100%)`;
+
+  document.getElementById('result-icon').innerHTML = RESULT_ICONS[primary];
+  document.getElementById('result-tag').textContent = r.tag;
+  document.getElementById('result-tag').style.cssText = `background:${r.tagBg}; color:${r.tagColor}; font-size:11px; letter-spacing:3px; text-transform:uppercase; padding:5px 16px; border-radius:99px;`;
+  document.getElementById('result-name').textContent = r.name;
+  document.getElementById('result-name').style.color = r.textColor;
+  document.getElementById('result-subtitle').textContent = r.subtitle;
+  document.getElementById('result-subtitle').style.color = r.textColor;
+  document.getElementById('result-desc').textContent = r.desc;
+  document.getElementById('result-desc').style.color = r.textColor;
+  document.getElementById('result-quote').textContent = r.quote;
+  document.getElementById('result-quote').style.color = r.textColor;
+
+  const tieEl = document.getElementById('result-tie');
+  if (winners.length > 1) {
+    const names = winners.map(k => RESULTS[k].tag).join(' & ');
+    tieEl.style.display = 'block';
+    tieEl.textContent = `✦ Bạn có sự giao thoa đặc biệt giữa ${names} — một vẻ đẹp rất riêng, không thể gán nhãn.`;
+  } else {
+    tieEl.style.display = 'none';
+  }
+
+  showScreen('screen-result');
+}
+
+// ══════════════════════════════════════
+// SAVE IMAGE
+// ══════════════════════════════════════
+function saveImage() {
+  const card = document.getElementById('result-card');
+  const btn = document.querySelector('.result-actions .btn-primary');
+  btn.textContent = 'Đang tạo ảnh…';
+  btn.disabled = true;
+
+  html2canvas(card, {
+    scale: 2,
+    useCORS: true,
+    backgroundColor: null,
+    logging: false,
+  }).then(canvas => {
+    const link = document.createElement('a');
+    link.download = 'vibe-thanh-nha.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    btn.textContent = 'Đã lưu! ✓';
+    setTimeout(() => {
+      btn.textContent = 'Lưu ảnh kết quả ↓';
+      btn.disabled = false;
+    }, 2000);
+  }).catch(() => {
+    btn.textContent = 'Lưu ảnh kết quả ↓';
+    btn.disabled = false;
+  });
+}
+
+// ══════════════════════════════════════
+// RESTART
+// ══════════════════════════════════════
+function restart() {
+  scores = { classic: 0, nature: 0, art: 0, zen: 0 };
+  showScreen('screen-intro');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
